@@ -12,11 +12,11 @@ export const roles: { icon: IconName; title: string }[] = [
   { icon: 'sync', title: 'Automation builder' },
 ];
 
-export const services = [
-  { title: 'AI agents and chatbots', body: 'Assistants that answer from your own documents, call your tools, and hand over to a person when they should.' },
-  { title: 'Automation', body: 'Repetitive steps taken off people’s desks: document intake, routing, notifications and reporting.' },
-  { title: 'Web and mobile applications', body: 'Complete products, from software architecture and interface through to testing and release.' },
-  { title: 'Backends and integrations', body: 'APIs and services in Python and PHP, connected to the systems you already run, on Docker, AWS or Azure.' },
+export const services: { icon: IconName; title: string; body: string }[] = [
+  { icon: 'chat', title: 'AI agents and chatbots', body: 'Assistants that answer from your own documents, call your tools, and hand over to a person when they should.' },
+  { icon: 'cogs', title: 'Automation', body: 'Repetitive steps taken off people’s desks: document intake, routing, notifications and reporting.' },
+  { icon: 'devices', title: 'Web and mobile applications', body: 'Complete products, from software architecture and interface through to testing and release.' },
+  { icon: 'server', title: 'Backends and integrations', body: 'APIs and services in Python and PHP, connected to the systems you already run, on Docker, AWS or Azure.' },
 ];
 
 export const skillGroups = [

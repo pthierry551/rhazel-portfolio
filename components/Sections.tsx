@@ -19,8 +19,18 @@ export function About() {
           <h3>In short</h3>
           <ul data-reveal="pop">{roles.map((r) => <li key={r.title}><Icon name={r.icon} />{r.title}</li>)}</ul>
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function Services() {
+  return (
+    <section className="section pale wrap" aria-labelledby="services-title">
+      <div className="centred">
+        <h2 id="services-title" className="display small" data-reveal="words"><Words text="What I do" /></h2>
         <ul className="services">
-          {services.map((s) => <li key={s.title} data-reveal="stack"><h3>{s.title}</h3><p>{s.body}</p></li>)}
+          {services.map((s) => <li key={s.title} data-reveal="service"><span className="disc"><Icon name={s.icon} /></span><h3>{s.title}</h3><p>{s.body}</p></li>)}
         </ul>
       </div>
     </section>
