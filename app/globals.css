@@ -316,7 +316,8 @@ a.shot:hover img { scale: 1.025; }
 .contact h2.display { font-size: min(17vw, 270px); line-height: 0.84; padding: clamp(72px, 10vw, 130px) var(--gutter) clamp(56px, 8vw, 110px); }
 .contact h2 > span { display: block; }
 .contact h2 .dim { color: var(--grey); }
-.contact-foot { border-top: 1.5px solid; padding: 32px var(--gutter) 64px; display: flex; flex-wrap: wrap; gap: 28px 64px; justify-content: space-between; }
+.contact-foot::before { content: ''; position: absolute; inset: 0 0 auto; height: 1.5px; background: currentColor; transform-origin: 0 0; }
+.contact-foot { position: relative; padding: 32px var(--gutter) 64px; display: flex; flex-wrap: wrap; gap: 28px 64px; justify-content: space-between; }
 .contact-foot .lede { flex: 1 1 340px; }
 .contact address { font-style: normal; display: grid; justify-items: start; }
 .contact address a { min-height: 44px; display: inline-flex; align-items: center; }
@@ -371,4 +372,7 @@ a.shot:hover img { scale: 1.025; }
   [data-reveal='shot'][data-in] img { transform-origin: 50% 100%; animation: stand 1.1s var(--ease) backwards; }
   [data-reveal='self']:not([data-in]) { opacity: 0; }
   [data-reveal='self'][data-in] { animation: rise 800ms var(--ease) 150ms backwards; }
+  /* Contact */
+  .contact-foot:not([data-in])::before { transform: scaleX(0); }
+  .contact-foot[data-in]::before { animation: draw-x 1.2s var(--ease) backwards; }
 }

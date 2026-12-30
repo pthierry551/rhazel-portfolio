@@ -94,7 +94,7 @@ export function Contact() {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <h2 id="contact-title" className="display" data-reveal="words"><span><Words text="Tell me" /></span> <span className="dim"><Words text="what’s slow." /></span></h2>
-      <div className="contact-foot">
+      <div className="contact-foot" data-reveal="stack">
         <p className="lede">Describe the process that takes too long, or the product you want to build. I’ll reply with how I would approach it.</p>
         <address>
           <a className="contact-mail" href={`mailto:${person.email}`}>{person.email}</a>
