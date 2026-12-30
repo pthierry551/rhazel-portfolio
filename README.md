@@ -13,7 +13,7 @@ npm run dev        # http://localhost:3000
 | --- | --- |
 | `npm run build` | Production build |
 | `npm start` | Serve the production build |
-| `npm test` | Test the logic behind the prototypes |
+| `npm test` | Test the logic behind the interactive sketches |
 | `npm run typecheck` | Type-check |
 
 ## Where things are
@@ -25,8 +25,8 @@ npm run dev        # http://localhost:3000
 | Colours, type, layout | `app/globals.css` |
 | Headline wording | `app/page.tsx` |
 | Letter physics | `components/PhysicsText.tsx` |
-| Prototypes | `components/demos/`, with their logic in `lib/demo.ts` |
+| Interactive sketches | `components/demos/`, with their logic in `lib/demo.ts` |
 
-To add a project, add an entry to `lib/projects.ts`. Its case study page is created from that entry. To give it a prototype, register a component under the same slug in `components/demos/index.tsx`.
+To add a project, add an entry to `lib/projects.ts` and a screenshot to `public/work/`. Its page is created from that entry. Fill in `contribution` to describe your part in it. To add an interactive sketch, register a component under the same slug in `components/demos/index.tsx`.
 
-The prototypes run in the browser on sample data. They make no network requests and use no real AI model.
+The interactive sketches run in the browser on sample data. They illustrate each product's core idea and are not the products themselves.
