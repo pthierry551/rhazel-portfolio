@@ -37,6 +37,7 @@ button { cursor: pointer; }
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.015em;
+  word-spacing: 0.07em;
   text-transform: uppercase;
 }
 h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
