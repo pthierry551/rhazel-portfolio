@@ -1,4 +1,5 @@
 import { PhysicsText } from '@/components/PhysicsText';
+import { About } from '@/components/Sections';
 import { SideNav } from '@/components/SideNav';
 import { person } from '@/lib/content';
 
@@ -32,6 +33,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <About />
       </main>
     </>
   );
