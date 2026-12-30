@@ -62,13 +62,13 @@ export function Work() {
       <div className="section light wrap work-intro">
         <div>
           <h2 id="work-title" className="display" data-reveal="words"><Words text="Projects I’ve contributed to" /></h2>
-          <p className="lede">AI platforms, business software and real-time tracking. Four are open source, so you can read the code.</p>
+          <p className="lede" data-reveal="self">AI platforms, business software and real-time tracking. Four are open source, so you can read the code.</p>
         </div>
       </div>
       {projects.map((p) => (
         <article key={p.slug} className="project wrap" style={{ background: p.color, color: p.ink }} aria-labelledby={`${p.slug}-title`}>
           <div>
-            <header>
+            <header data-reveal="stack">
               <div>
                 <h3 id={`${p.slug}-title`} className="display" data-reveal="words"><Words text={p.name} /></h3>
                 <p className="kind">{p.kind}</p>
@@ -80,7 +80,7 @@ export function Work() {
                 {p.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}<span className="sr"> for {p.name}</span></a>)}
               </div>
             </header>
-            <Link className="shot" href={`/work/${p.slug}`} tabIndex={-1} aria-hidden="true">
+            <Link className="shot" href={`/work/${p.slug}`} tabIndex={-1} aria-hidden="true" data-reveal="shot" data-scroll="pass">
               <Image src={p.image.src} width={p.image.width} height={p.image.height} alt="" sizes="(min-width: 1000px) 60vw, 92vw" />
             </Link>
           </div>
