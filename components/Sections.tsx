@@ -51,7 +51,7 @@ export function SkillSection() {
 
 export function Career() {
   return (
-    <section id="career" className="section coal wrap" aria-labelledby="career-title">
+    <section id="career" className="section wrap" aria-labelledby="career-title">
       <div>
         <h2 id="career-title" className="display" data-reveal="words"><Words text="Career" /></h2>
         <ol className="timeline" data-scroll="draw">
