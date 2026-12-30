@@ -1,8 +1,16 @@
+import type { IconName } from '@/components/Icon';
+
 export const person = {
   name: 'Rhazel Galura',
   email: 'galurarhazel7@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rhazel-g-7127013b9/',
 };
+
+export const roles: { icon: IconName; title: string }[] = [
+  { icon: 'robot', title: 'AI developer' },
+  { icon: 'code', title: 'Full stack developer' },
+  { icon: 'sync', title: 'Automation builder' },
+];
 
 export const services = [
   { title: 'AI agents and chatbots', body: 'Assistants that answer from your own documents, call your tools, and hand over to a person when they should.' },

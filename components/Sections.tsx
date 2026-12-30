@@ -1,8 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { Icon } from './Icon';
 import { Skills } from './Skills';
 import { Words } from './Words';
-import { career, person, services } from '@/lib/content';
+import { career, person, roles, services } from '@/lib/content';
 import { projects } from '@/lib/projects';
 
 export function About() {
@@ -11,8 +12,12 @@ export function About() {
       <div className="about">
         <h2 id="about-title" className="display" data-reveal="words"><span><Words text="Complex requirements in." /></span> <span><Words text="Reliable software out." /></span></h2>
         <div className="about-text" data-reveal="stack">
-          <p className="lede">I help businesses turn complicated requirements into software they can depend on, and take repetitive work off their teams with AI that fits how they already operate.</p>
+          <p className="lede">I’m Rhazel, an AI and full stack developer. I help businesses turn complicated requirements into software they can depend on, and take repetitive work off their teams.</p>
           <p>That might be a new product, AI added to a system you already have, or software that needs to run better. I take ownership of the work, communicate clearly, and build for your goals, budget and timeline.</p>
+        </div>
+        <div className="roles" data-reveal="self">
+          <h3>In short</h3>
+          <ul data-reveal="pop">{roles.map((r) => <li key={r.title}><Icon name={r.icon} />{r.title}</li>)}</ul>
         </div>
         <ul className="services">
           {services.map((s) => <li key={s.title} data-reveal="stack"><h3>{s.title}</h3><p>{s.body}</p></li>)}
