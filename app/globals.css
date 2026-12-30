@@ -117,8 +117,6 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
 /* About */
 .about { display: grid; gap: clamp(36px, 5vw, 64px); text-align: center; }
 .about h2 > span { display: block; }
-.about h2 > span:first-child { color: var(--deep-blue); }
-.about h2 > span:last-child { color: var(--deep-coral); }
 .about-text { display: grid; gap: 24px; justify-items: center; }
 .about-text p { max-width: 38em; text-wrap: pretty; }
 .about-text .lede { max-width: 31em; }
