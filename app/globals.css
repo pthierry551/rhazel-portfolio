@@ -170,3 +170,24 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
   .chat-facts dd { font-size: 19px; }
 }
 
+.erp-stats { display: flex; border-bottom: 1px solid #d9d9d9; }
+.erp-stats > div { flex: 1; padding: 16px 18px; }
+.erp-stats dd { font-size: clamp(22px, 5cqi, 34px); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.erp-stats .alert { background: #101010; color: #f6c62f; }
+.erp-list li { display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 8px 18px; border-bottom: 1px solid #e4e4e4; }
+.erp-list li > div:first-child { flex: 1; }
+.erp-list b, .erp-list li > div:first-child span { display: block; }
+.erp-list li > div:first-child span { font-size: 14px; color: #555; }
+.erp-list li > div:first-child .low { color: #a83200; font-weight: 600; }
+.price { font-variant-numeric: tabular-nums; }
+.stepper { display: flex; align-items: center; border: 1.5px solid #101010; }
+.stepper button { width: 42px; height: 42px; border: 0; background: none; font-size: 20px; }
+.stepper button:not(:disabled):hover { background: #f6c62f; }
+.stepper button:disabled { opacity: 0.3; cursor: default; }
+.stepper output { width: 28px; text-align: center; font-weight: 700; }
+.restock { min-height: 44px; padding: 0 14px; border: 1.5px solid #101010; background: none; font-weight: 600; }
+.restock:hover { background: #f6c62f; }
+.erp-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 76px; padding: 12px 18px 4px; }
+.erp-foot b { display: block; font-size: 24px; line-height: 1.2; }
+.erp-note { min-height: 36px; padding: 0 18px 14px; font-weight: 500; }
+
