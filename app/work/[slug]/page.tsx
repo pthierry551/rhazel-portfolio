@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Demo } from '@/components/demos';
@@ -13,7 +14,7 @@ export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
-  return p ? { title: p.title, description: p.summary } : {};
+  return p ? { title: p.name, description: p.summary } : {};
 }
 
 export default async function CaseStudy({ params }: Props) {
@@ -33,12 +34,15 @@ export default async function CaseStudy({ params }: Props) {
         </header>
         <div className="wrap case-head">
           <div>
-            <h1 className="display">{p.title}</h1>
+            <h1 className="display">{p.name}</h1>
             <p className="lede">{p.summary}</p>
+            <div className="project-links">
+              {p.links.map((l) => <a key={l.href} className="btn" href={l.href} target="_blank" rel="noreferrer">{l.label}</a>)}
+            </div>
           </div>
         </div>
         <div className="wrap case-demo">
-          <figure><Demo slug={p.slug} /><figcaption>{p.hint} It runs on sample data in your browser.</figcaption></figure>
+          <Image className="case-shot" src={p.image.src} width={p.image.width} height={p.image.height} alt={p.image.alt} sizes="(min-width: 1240px) 1240px, 92vw" preload />
         </div>
       </div>
       <section className="section light wrap">
@@ -50,21 +54,31 @@ export default async function CaseStudy({ params }: Props) {
       </section>
       <section className="section wrap">
         <div>
-          <h2 className="display small">How it fits together</h2>
+          <h2 className="display small">How it works</h2>
           <ol className="flow">{p.flow.map((f) => <li key={f.step} style={{ borderColor: p.color }}><h3>{f.step}</h3><p>{f.detail}</p></li>)}</ol>
           <div className="case-lists">
-            <div><h3>Scope</h3><ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul></div>
+            <div><h3>What it does</h3><ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul></div>
             <div>
-              <h3>Stack design</h3><ul className="tags">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
-              <h3>Modelled on</h3>
-              <p>{p.reference.name}, {p.reference.note}. It is an independent product, not my work.</p>
-              <p className="ref">{p.reference.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}<span className="sr"> for {p.reference.name}</span></a>)}</p>
+              <h3>Built with</h3>
+              <ul className="tags">{p.tech.map((t) => <li key={t}>{t}</li>)}</ul>
+              <h3>My role</h3>
+              <p>{p.contribution ?? 'Contributor'}</p>
             </div>
           </div>
         </div>
       </section>
+      <section className="section wrap sketch" style={{ background: p.color, color: p.ink }}>
+        <div>
+          <header>
+            <h2 className="display small">Try the idea</h2>
+            <p>A small interactive sketch I made for this site to show the core idea. It runs on sample data and isn’t {p.name} itself.</p>
+            <p>{p.hint}</p>
+          </header>
+          <Demo slug={p.slug} />
+        </div>
+      </section>
       <Link className="next wrap" href={`/work/${next.slug}`} style={{ background: next.color, color: next.ink }}>
-        <span>Next project</span><strong className="display">{next.title}</strong>
+        <span>Next project</span><strong className="display">{next.name}</strong>
       </Link>
     </main>
   );
