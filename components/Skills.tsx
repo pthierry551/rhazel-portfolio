@@ -12,8 +12,10 @@ export function Skills() {
           <button type="button" key={g.id} aria-pressed={group === g.id} onClick={() => setGroup(g.id)}>{g.label}</button>
         ))}
       </div>
-      <ul className="skill-wall display">
-        {skillGroups.flatMap((g) => g.items.map((s) => <li key={s} className={g.id === group ? 'lit' : ''}>{s}</li>))}
+      <ul className="skill-wall display" data-reveal="skills">
+        {skillGroups.flatMap((g) => g.items.map((s, i) => (
+          <li key={s} className={g.id === group ? 'lit' : ''} style={{ '--i': i } as React.CSSProperties}>{s}</li>
+        )))}
       </ul>
     </>
   );
