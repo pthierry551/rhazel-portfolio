@@ -122,7 +122,7 @@ export function FallingText({ lines, label }: Props) {
           const dy = body.position.y - y;
           const d = Math.hypot(dx, dy) || 1;
           if (d > reach) continue;
-          const f = body.mass * 0.026 * (1 - d / reach);
+          const f = body.mass * 0.045 * (1 - d / reach);
           Body.applyForce(body, body.position, { x: (dx / d) * f, y: (dy / d) * f });
         }
       };
