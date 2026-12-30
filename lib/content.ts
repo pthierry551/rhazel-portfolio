@@ -21,9 +21,21 @@ export const services: { icon: IconName; title: string; body: string }[] = [
 
 /**
  * Skills from the profile, the QTX and Accenture roles, or the projects in
- * lib/projects.ts, with AI tools first. Each logo is public/skills/<logo>.svg.
+ * lib/projects.ts, with AI first. Each logo is public/skills/<logo>.svg.
  */
 export const technologies = [
+  { name: 'AI agents', logo: 'ai-agents' },
+  { name: 'RAG', logo: 'rag' },
+  { name: 'AI chatbots', logo: 'ai-chatbots' },
+  { name: 'LLM fine-tuning', logo: 'fine-tuning' },
+  { name: 'Prompt engineering', logo: 'prompt-engineering' },
+  { name: 'AI automation', logo: 'ai-automation' },
+  { name: 'Agent orchestration', logo: 'agent-orchestration' },
+  { name: 'Vector databases', logo: 'vector-databases' },
+  { name: 'Machine learning', logo: 'machine-learning' },
+  { name: 'NLP', logo: 'nlp' },
+  { name: 'Computer vision', logo: 'computer-vision' },
+  { name: 'Document intelligence', logo: 'document-intelligence' },
   { name: 'Python', logo: 'python' },
   { name: 'OpenAI', logo: 'openai' },
   { name: 'PyTorch', logo: 'pytorch' },
@@ -44,9 +56,9 @@ export const technologies = [
   { name: 'Redis', logo: 'redis' },
 ];
 
-/** Skills from the same sources that have no logo, listed under the cards. */
+/** Skills from the same sources that have no card, listed underneath. */
 export const skillGroups = [
-  { label: 'AI and automation', items: ['AI development', 'AI integration', 'AI chatbots', 'AI agents', 'AI automation', 'RAG', 'LLM fine-tuning', 'Prompt engineering', 'Agent orchestration', 'Embeddings', 'Vector databases', 'Machine learning', 'NLP', 'Computer vision', 'Fraud detection', 'Document intelligence'] },
+  { label: 'AI', items: ['AI development', 'AI integration', 'Embeddings', 'Fraud detection'] },
   { label: 'Software', items: ['Software development', 'Software architecture', 'Web development', 'Website design', 'Mobile app development', 'Backend development', 'Software testing'] },
   { label: 'APIs', items: ['API development', 'API integration', 'REST APIs', 'Webhooks', 'WebSockets', 'MCP servers'] },
   { label: 'Data and cloud', items: ['Data analysis', 'Predictive analytics', 'Azure AI Search', 'Microsoft Fabric', 'Azure Synapse', 'Azure Data Factory'] },

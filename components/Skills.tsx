@@ -7,7 +7,7 @@ export function Skills() {
     <>
       <div className="skills">
         <div>
-          <h3>Technologies I’ve worked with</h3>
+          <h3>Skills and technologies I’ve worked with</h3>
           <ul className="skill-cards" data-reveal="skills">
             {technologies.map((t, i) => (
               <li key={t.logo} style={{ '--i': i } as React.CSSProperties}>
