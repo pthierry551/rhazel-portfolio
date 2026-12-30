@@ -25,7 +25,6 @@ export const services: { icon: IconName; title: string; body: string }[] = [
  */
 export const technologies = [
   { name: 'Python', logo: 'python' },
-  { name: 'JavaScript', logo: 'javascript' },
   { name: 'PHP', logo: 'php' },
   { name: 'Docker', logo: 'docker' },
   { name: 'AWS', logo: 'aws' },
@@ -39,9 +38,6 @@ export const technologies = [
   { name: 'PostgreSQL', logo: 'postgresql' },
   { name: 'MySQL', logo: 'mysql' },
   { name: 'Redis', logo: 'redis' },
-  { name: 'Java', logo: 'java' },
-  { name: 'Vue.js', logo: 'vue' },
-  { name: 'Ruby on Rails', logo: 'rails' },
 ];
 
 /** Skills from the same sources that have no logo, listed under the cards. */
