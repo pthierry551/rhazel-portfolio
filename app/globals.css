@@ -4,7 +4,7 @@
   --line: #3a3a3a;
   --grey: #a8a8a8;
   --white: #fff;
-  --gutter: max(5vw, 18px);
+  --gutter: max(5vw, 18px, (100vw - 1360px) / 2);
   --font: 'Archivo Variable', 'Arial Narrow', Arial, sans-serif;
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -27,7 +27,7 @@ button { cursor: pointer; }
 ::selection { background: var(--white); color: var(--black); }
 
 .wrap { padding-inline: var(--gutter); }
-.wrap > * { max-width: 1240px; margin-inline: auto; }
+
 .section { padding-block: clamp(72px, 10vw, 144px); }
 .light { background: var(--white); color: var(--black); }
 
