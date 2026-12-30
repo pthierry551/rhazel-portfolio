@@ -62,3 +62,34 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Hero */
+.topbar { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; padding: 14px var(--gutter); }
+.topbar a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.topbar a:hover { text-decoration: underline; }
+.topbar .brand { font-weight: 700; margin-right: auto; }
+.hero { min-height: 100svh; display: flex; flex-direction: column; }
+.hero .physics { flex: 1; padding: clamp(12px, 3vh, 40px) var(--gutter) 90px; }
+.hero h1 { font-size: min(14vw, 17.5svh); }
+.hero-foot { border-top: 1.5px solid var(--white); padding: 24px var(--gutter) 32px; display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; justify-content: space-between; }
+.hero-foot p { max-width: 36em; font-size: 19px; line-height: 1.45; }
+.hero-foot div { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.physics { position: relative; overflow: hidden; }
+.physics .display { line-height: 0.84; cursor: default; user-select: none; }
+.physics-line { display: block; }
+.physics-line.dim { color: var(--grey); }
+.physics-word { display: inline-block; white-space: nowrap; margin-right: 0.17em; }
+.physics-word:last-child { margin-right: 0; }
+.physics [data-letter] { display: inline-block; }
+.physics-reset { position: absolute; right: var(--gutter); top: 12px; min-height: 44px; padding: 0 18px; border: 0; background: var(--white); color: var(--black); font-weight: 600; }
+
+.sidenav { display: none; }
+@media (min-width: 1100px) {
+  .sidenav { position: fixed; z-index: 20; right: 14px; top: 50%; transform: translateY(-50%); display: grid; mix-blend-mode: difference; color: #fff; }
+  .sidenav a { position: relative; display: grid; place-items: center; width: 32px; height: 30px; }
+  .sidenav a::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #fff; }
+  .sidenav a[aria-current]::before { background: #fff; transform: scale(1.35); }
+  .sidenav span { position: absolute; right: 34px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; }
+  .sidenav a:hover span, .sidenav a:focus-visible span { opacity: 1; }
+}

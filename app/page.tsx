@@ -1,3 +1,38 @@
+import { PhysicsText } from '@/components/PhysicsText';
+import { SideNav } from '@/components/SideNav';
+import { person } from '@/lib/content';
+
 export default function Home() {
-  return <main id="main" />;
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <SideNav />
+      <main id="main">
+        <section id="top" className="hero">
+          <header className="topbar">
+            <a className="brand" href="#top">{person.name}</a>
+            <a href="#work">Work</a>
+            <a href="#career">Career</a>
+            <a href="#contact">Contact</a>
+          </header>
+          <PhysicsText
+            label="Rhazel Galura turns messy work into software that runs itself."
+            lines={[
+              { text: 'Rhazel Galura' },
+              { text: 'turns messy work', dim: true },
+              { text: 'into software' },
+              { text: 'that runs itself.' },
+            ]}
+          />
+          <div className="hero-foot">
+            <p>AI and full stack developer. I build AI agents, automation and the applications around them, with experience at QTX Group and Accenture.</p>
+            <div>
+              <a className="btn solid" href="#work">Try the work</a>
+              <a className="btn" href={`mailto:${person.email}`}>Email me</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </>
+  );
 }
