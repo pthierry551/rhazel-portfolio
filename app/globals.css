@@ -94,9 +94,6 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
 .falling { position: relative; overflow: hidden; }
 .falling .display { line-height: 0.84; cursor: default; user-select: none; }
 .falling-line { display: block; }
-.falling-line:nth-child(1) { color: var(--yellow); }
-.falling-line:nth-child(2) { color: #ffb9d6; }
-.falling-line:nth-child(4) { color: #8ff0dc; }
 .falling-word { display: inline-block; white-space: nowrap; margin-right: 0.17em; }
 .falling-word:last-child { margin-right: 0; }
 .falling [data-letter] { display: inline-block; will-change: transform; }
