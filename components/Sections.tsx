@@ -1,5 +1,5 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { Demo } from './demos';
 import { PhysicsText } from './PhysicsText';
 import { Skills } from './Skills';
 import { career, person, services } from '@/lib/content';
@@ -61,23 +61,28 @@ export function Work() {
     <section id="work" aria-labelledby="work-title">
       <div className="section light wrap work-intro">
         <div>
-          <h2 id="work-title" className="display">Work you can try</h2>
-          <p className="lede">Each project comes with a small prototype that runs right here on sample data. They are my own take on proven kinds of product, and each one credits the product it’s modelled on.</p>
+          <h2 id="work-title" className="display">Projects I’ve contributed to</h2>
+          <p className="lede">AI platforms, business software and real-time tracking. Four are open source, so you can read the code.</p>
         </div>
       </div>
       {projects.map((p) => (
         <article key={p.slug} className="project wrap" style={{ background: p.color, color: p.ink }} aria-labelledby={`${p.slug}-title`}>
           <div>
             <header>
-              <h3 id={`${p.slug}-title`} className="display">{p.title}</h3>
+              <div>
+                <h3 id={`${p.slug}-title`} className="display">{p.name}</h3>
+                <p className="kind">{p.kind}</p>
+              </div>
               <p>{p.summary}</p>
-              <ul className="tags">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
-              <Link className="btn" href={`/work/${p.slug}`}>Read the case study<span className="sr">: {p.title}</span></Link>
+              <ul className="tags">{p.tech.map((t) => <li key={t}>{t}</li>)}</ul>
+              <div className="project-links">
+                <Link className="btn" href={`/work/${p.slug}`}>See the project<span className="sr">: {p.name}</span></Link>
+                {p.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}<span className="sr"> for {p.name}</span></a>)}
+              </div>
             </header>
-            <figure>
-              <Demo slug={p.slug} />
-              <figcaption>{p.hint}</figcaption>
-            </figure>
+            <Link className="shot" href={`/work/${p.slug}`} tabIndex={-1} aria-hidden="true">
+              <Image src={p.image.src} width={p.image.width} height={p.image.height} alt="" sizes="(min-width: 1000px) 60vw, 92vw" />
+            </Link>
           </div>
         </article>
       ))}

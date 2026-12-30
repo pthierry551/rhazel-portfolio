@@ -146,7 +146,11 @@ h2.display.small { font-size: clamp(40px, 5vw, 68px); }
 .project header { display: grid; gap: 22px; justify-items: start; }
 .project header p { font-size: 19px; line-height: 1.45; max-width: 32em; }
 .project .btn:hover, .case .btn:hover { background: var(--black); color: var(--white); border-color: var(--black); }
-figcaption { margin-top: 14px; font-size: 15px; font-weight: 500; }
+.project header .kind { margin-top: 8px; font-weight: 600; }
+.project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.project-links a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.shot { display: block; }
+.shot img, .case-shot { display: block; width: 100%; height: auto; filter: drop-shadow(0 16px 22px rgb(0 0 0 / 0.32)); }
 @media (min-width: 1000px) {
   .project > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
   .project:nth-of-type(even) > div { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
@@ -274,8 +278,10 @@ figcaption { margin-top: 14px; font-size: 15px; font-weight: 500; }
 .case-head h1 { font-size: clamp(56px, 11vw, 168px); }
 .case-head .lede { margin-top: 24px; }
 .case-demo { padding-bottom: clamp(48px, 7vw, 96px); }
-.case-demo figure { max-width: 940px; margin: 0; }
-.case-demo { padding-inline: var(--gutter); }
+.case-head .project-links { margin-top: 28px; gap: 12px; }
+.sketch > div { display: grid; gap: 32px 64px; align-items: center; }
+.sketch header { display: grid; gap: 16px; }
+@media (min-width: 1000px) { .sketch > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); } }
 .case-grid { display: grid; gap: 36px 56px; }
 .case-grid h2 { font-size: 25px; line-height: 1.2; margin-bottom: 10px; }
 .flow { display: grid; gap: 28px 20px; margin: 36px 0 72px; }
