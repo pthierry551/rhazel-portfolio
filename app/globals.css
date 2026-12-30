@@ -103,12 +103,12 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
 
 .sidenav { display: none; }
 @media (min-width: 1100px) {
-  .sidenav { position: fixed; z-index: 20; right: 14px; top: 50%; transform: translateY(-50%); display: grid; mix-blend-mode: difference; color: #fff; }
+  .sidenav { position: fixed; z-index: 20; right: 14px; top: 50%; transform: translateY(-50%); display: grid; padding: 6px 0; border-radius: 20px; background: var(--white); color: var(--ink); box-shadow: 0 4px 16px rgb(23 18 61 / 0.25); }
   .sidenav a { position: relative; display: grid; place-items: center; width: 32px; height: 30px; }
-  .sidenav a::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #fff; }
+  .sidenav a::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid currentColor; }
   .sidenav a::before { transition: transform 350ms var(--ease), background-color 250ms; }
-  .sidenav a[aria-current]::before { background: #fff; transform: scale(1.35); }
-  .sidenav span { position: absolute; right: 34px; font-size: 14px; font-weight: 600; opacity: 0; transform: translateX(8px); transition: opacity 250ms, transform 250ms var(--ease); pointer-events: none; }
+  .sidenav a[aria-current]::before { background: var(--coral); border-color: var(--coral); transform: scale(1.35); }
+  .sidenav span { position: absolute; right: 40px; padding: 4px 10px; background: var(--ink); color: var(--white); font-size: 14px; font-weight: 600; opacity: 0; transform: translateX(8px); transition: opacity 250ms, transform 250ms var(--ease); pointer-events: none; }
   .sidenav a:hover span, .sidenav a:focus-visible span { opacity: 1; transform: none; }
 }
 
