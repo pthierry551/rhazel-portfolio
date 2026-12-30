@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { Demo } from './demos';
+import { PhysicsText } from './PhysicsText';
 import { Skills } from './Skills';
-import { career, services } from '@/lib/content';
+import { career, person, services } from '@/lib/content';
 import { projects } from '@/lib/projects';
 
 export function About() {
@@ -80,6 +81,22 @@ export function Work() {
           </div>
         </article>
       ))}
+    </section>
+  );
+}
+
+export function Contact() {
+  return (
+    <section id="contact" className="contact" aria-labelledby="contact-title">
+      <PhysicsText as="h2" id="contact-title" label="Tell me what’s slow." lines={[{ text: 'Tell me' }, { text: 'what’s slow.', dim: true }]} />
+      <div className="contact-foot">
+        <p className="lede">Describe the process that takes too long, or the product you want to build. I’ll reply with how I would approach it.</p>
+        <address>
+          <a className="contact-mail" href={`mailto:${person.email}`}>{person.email}</a>
+          <a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+        </address>
+      </div>
+      <footer><span>{person.name}</span><a href="#top">Back to top</a></footer>
     </section>
   );
 }

@@ -269,3 +269,13 @@ figcaption { margin-top: 14px; font-size: 15px; font-weight: 500; }
 .fleet-info .alert { color: #ffb3a0; }
 @container (min-width: 560px) { .fleet-info dl { grid-template-columns: repeat(4, 1fr); } }
 
+/* Contact */
+.contact .physics { padding: clamp(72px, 10vw, 130px) var(--gutter) 120px; }
+.contact h2.display { font-size: min(17vw, 270px); }
+.contact-foot { border-top: 1.5px solid; padding: 32px var(--gutter) 64px; display: flex; flex-wrap: wrap; gap: 28px 64px; justify-content: space-between; }
+.contact-foot .lede { flex: 1 1 340px; }
+.contact address { font-style: normal; display: grid; justify-items: start; }
+.contact address a { min-height: 44px; display: inline-flex; align-items: center; }
+.contact-mail { font-size: clamp(20px, 2.3vw, 30px); font-weight: 700; }
+.contact footer { display: flex; justify-content: space-between; align-items: center; padding: 14px var(--gutter); color: var(--grey); font-size: 15px; }
+.contact footer a { min-height: 44px; display: inline-flex; align-items: center; }
