@@ -19,34 +19,37 @@ export const services: { icon: IconName; title: string; body: string }[] = [
   { icon: 'server', title: 'Backends and integrations', body: 'APIs and services in Python and PHP, connected to the systems you already run, on Docker, AWS or Azure.' },
 ];
 
-/** Shown as logo cards. Each logo is public/skills/<logo>.svg. */
+/**
+ * Only skills from the final profile list, the QTX and Accenture roles, or the
+ * projects in lib/projects.ts. Each logo is public/skills/<logo>.svg.
+ */
 export const technologies = [
   { name: 'Python', logo: 'python' },
   { name: 'JavaScript', logo: 'javascript' },
   { name: 'PHP', logo: 'php' },
-  { name: 'Java', logo: 'java' },
+  { name: 'Docker', logo: 'docker' },
+  { name: 'AWS', logo: 'aws' },
+  { name: 'Azure', logo: 'azure' },
+  { name: 'OpenAI', logo: 'openai' },
+  { name: 'FastAPI', logo: 'fastapi' },
   { name: 'React', logo: 'react' },
   { name: 'Next.js', logo: 'nextjs' },
-  { name: 'FastAPI', logo: 'fastapi' },
-  { name: 'Android', logo: 'android' },
-  { name: 'PyTorch', logo: 'pytorch' },
-  { name: 'TensorFlow', logo: 'tensorflow' },
-  { name: 'scikit-learn', logo: 'scikit-learn' },
-  { name: 'Hugging Face', logo: 'hugging-face' },
-  { name: 'OpenCV', logo: 'opencv' },
-  { name: 'Azure', logo: 'azure' },
-  { name: 'AWS', logo: 'aws' },
-  { name: 'Docker', logo: 'docker' },
-  { name: 'GitHub Actions', logo: 'github-actions' },
   { name: 'Power BI', logo: 'power-bi' },
+  { name: 'TypeScript', logo: 'typescript' },
+  { name: 'PostgreSQL', logo: 'postgresql' },
+  { name: 'MySQL', logo: 'mysql' },
+  { name: 'Redis', logo: 'redis' },
+  { name: 'Java', logo: 'java' },
+  { name: 'Vue.js', logo: 'vue' },
+  { name: 'Ruby on Rails', logo: 'rails' },
 ];
 
-/** Skills without a logo, listed under the cards. */
+/** Skills from the same sources that have no logo, listed under the cards. */
 export const skillGroups = [
-  { label: 'AI and machine learning', items: ['RAG', 'AI agents', 'Prompt engineering', 'LoRA fine-tuning', 'Embeddings', 'Vector databases', 'NLP', 'Computer vision', 'OCR', 'YOLO', 'Recommendation systems'] },
-  { label: 'Software', items: ['REST APIs', 'Microservices', 'Software architecture', 'Mobile development', 'Website design', 'Software testing'] },
-  { label: 'Cloud and DevOps', items: ['Azure OpenAI', 'Azure AI Search', 'S3', 'EC2', 'Lambda', 'SageMaker', 'Vertex AI', 'CI/CD', 'Monitoring'] },
-  { label: 'Data', items: ['SQL', 'ETL', 'Synapse', 'Data Factory', 'BigQuery', 'Predictive analytics'] },
+  { label: 'AI and automation', items: ['AI development', 'AI integration', 'AI chatbots', 'AI agents', 'AI automation', 'RAG', 'LLM fine-tuning', 'Machine learning', 'Fraud detection', 'Document intelligence'] },
+  { label: 'Software', items: ['Software development', 'Software architecture', 'Web development', 'Website design', 'Mobile app development', 'Backend development', 'Software testing'] },
+  { label: 'APIs', items: ['API development', 'API integration', 'REST APIs', 'Webhooks', 'WebSockets', 'MCP servers'] },
+  { label: 'Data and cloud', items: ['Data analysis', 'Predictive analytics', 'Azure AI Search', 'Microsoft Fabric', 'Azure Synapse', 'Azure Data Factory'] },
 ];
 
 export const career = [
