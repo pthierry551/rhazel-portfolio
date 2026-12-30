@@ -62,7 +62,7 @@ export function FallingText({ lines, label }: Props) {
         for (const s of spans) s.style.transform = '';
         const box = root.getBoundingClientRect();
         const size = parseFloat(getComputedStyle(spans[0]).fontSize);
-        engine = Engine.create({ gravity: { x: 0, y: 3 }, positionIterations: 8, velocityIterations: 6 });
+        engine = Engine.create({ gravity: { x: 0, y: Math.max(1.2, Math.min(3, size / 50)) }, positionIterations: 14, velocityIterations: 10 });
         letters = spans.map((el, i) => {
           const r = el.getBoundingClientRect();
           const homeX = r.left - box.left + r.width / 2;
