@@ -23,7 +23,7 @@ export default function Home() {
               label="Rhazel Galura turns messy work into software that runs itself."
               lines={[
                 { text: 'Rhazel Galura' },
-                { text: 'turns messy work', dim: true },
+                { text: 'turns messy work' },
                 { text: 'into software' },
                 { text: 'that runs itself.' },
               ]}

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-type Props = { lines: { text: string; dim?: boolean }[]; label: string };
+type Props = { lines: { text: string }[]; label: string };
 
 /** How far through the pinned scroll the letters let go, in viewport heights. */
 const DROP_AT = 0.3;
@@ -155,7 +155,7 @@ export function FallingText({ lines, label }: Props) {
     <div className="falling" ref={stage}>
       <h1 className="display" aria-label={label}>
         {lines.map((line, i) => (
-          <span key={i} className={line.dim ? 'falling-line dim' : 'falling-line'} aria-hidden="true">
+          <span key={i} className="falling-line" aria-hidden="true">
             {line.text.split(' ').map((word, w) => (
               <span key={w} className="falling-word">
                 {[...word].map((ch, c) => <span key={c} data-letter="">{ch}</span>)}

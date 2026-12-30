@@ -59,11 +59,12 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
   font-weight: 600;
   text-decoration: none;
 }
-.btn.solid { background-color: var(--white); color: var(--ink); border-color: var(--white); }
+.btn.solid { background-color: var(--yellow); color: var(--ink); border-color: var(--yellow); }
 /* Buttons fill from the bottom */
 .btn { --fill: var(--white); --on: var(--ink); background-image: linear-gradient(var(--fill), var(--fill)); background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 0; transition: background-size 350ms var(--ease), color 250ms, border-color 250ms; }
 .btn.solid { --fill: var(--ink); --on: var(--white); }
 .btn:hover { background-size: 100% 100%; color: var(--on); }
+.btn.solid:hover { border-color: var(--ink); }
 
 .skip { position: absolute; left: 12px; top: -80px; z-index: 50; background: #fff; color: #000; padding: 12px 18px; }
 .skip:focus { top: 12px; }
@@ -81,7 +82,7 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
 .topbar a:hover { background-position-x: 0; background-size: 100% 1.5px; }
 .topbar .brand { font-weight: 700; margin-right: auto; }
 /* The hero stays pinned while its letters fall, for one extra screen of scrolling */
-.hero { height: 210svh; }
+.hero { height: 210svh; background: var(--blue); }
 .hero-screen { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; }
 .hero .falling { flex: 1; padding: clamp(12px, 3vh, 40px) var(--gutter) 90px; }
 .hero h1 { font-size: min(12.2vw, 17.5svh); }
@@ -93,7 +94,9 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
 .falling { position: relative; overflow: hidden; }
 .falling .display { line-height: 0.84; cursor: default; user-select: none; }
 .falling-line { display: block; }
-.falling-line.dim { color: var(--mist); }
+.falling-line:nth-child(1) { color: var(--yellow); }
+.falling-line:nth-child(2) { color: #ffb9d6; }
+.falling-line:nth-child(4) { color: #8ff0dc; }
 .falling-word { display: inline-block; white-space: nowrap; margin-right: 0.17em; }
 .falling-word:last-child { margin-right: 0; }
 .falling [data-letter] { display: inline-block; will-change: transform; }
