@@ -191,3 +191,22 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
 .erp-foot b { display: block; font-size: 24px; line-height: 1.2; }
 .erp-note { min-height: 36px; padding: 0 18px 14px; font-weight: 500; }
 
+.fleet-map { display: block; width: 100%; background: #1d2322; }
+.fleet-map .water { fill: #16353a; }
+.fleet-map .road { fill: none; stroke: #46514f; stroke-width: 13; stroke-linejoin: round; }
+.fleet-map .trail { fill: none; stroke: #6fe0cd; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.fleet-map .car { cursor: pointer; }
+.fleet-map .car circle { fill: #fff; stroke: #101010; stroke-width: 3; }
+.fleet-map .car.picked circle { fill: #6fe0cd; }
+.fleet-map text { fill: #fff; font-size: 17px; font-weight: 700; paint-order: stroke; stroke: #1d2322; stroke-width: 5px; }
+.fleet-time { display: grid; grid-template-columns: 84px 1fr 92px; gap: 14px; align-items: center; padding: 12px 18px; }
+.fleet-time .run { padding: 0; }
+.fleet-time input { width: 100%; height: 44px; accent-color: #6fe0cd; }
+.fleet-time span { text-align: right; font-variant-numeric: tabular-nums; }
+.fleet-info { border-top: 1px solid var(--line); padding: 4px 4px 0; }
+.fleet-info dl { display: grid; grid-template-columns: 1fr 1fr; }
+.fleet-info dl > div { padding: 12px 14px; }
+.fleet-info dd { font-size: 18px; }
+.fleet-info .alert { color: #ffb3a0; }
+@container (min-width: 560px) { .fleet-info dl { grid-template-columns: repeat(4, 1fr); } }
+
