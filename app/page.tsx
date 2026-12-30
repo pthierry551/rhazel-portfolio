@@ -1,5 +1,6 @@
 import { FallingText } from '@/components/FallingText';
 import { About, Career, Contact, SkillSection, Work } from '@/components/Sections';
+import { Motion } from '@/components/Motion';
 import { SideNav } from '@/components/SideNav';
 import { person } from '@/lib/content';
 
@@ -7,6 +8,7 @@ export default function Home() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
+      <Motion />
       <SideNav />
       <main id="main">
         <section id="top" className="hero" data-pin>

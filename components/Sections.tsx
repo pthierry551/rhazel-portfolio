@@ -9,7 +9,7 @@ export function About() {
   return (
     <section id="about" className="section light wrap" aria-labelledby="about-title">
       <div className="about">
-        <h2 id="about-title" className="display"><span>Complex requirements in.</span> <span>Reliable software out.</span></h2>
+        <h2 id="about-title" className="display" data-reveal="words"><span><Words text="Complex requirements in." /></span> <span><Words text="Reliable software out." /></span></h2>
         <div className="about-text">
           <p className="lede">I help businesses turn complicated requirements into software they can depend on, and take repetitive work off their teams with AI that fits how they already operate.</p>
           <p>That might be a new product, AI added to a system you already have, or software that needs to run better. I take ownership of the work, communicate clearly, and build for your goals, budget and timeline.</p>
@@ -26,7 +26,7 @@ export function SkillSection() {
   return (
     <section id="skills" className="section wrap" aria-labelledby="skills-title">
       <div>
-        <h2 id="skills-title" className="display small">What I work with</h2>
+        <h2 id="skills-title" className="display small" data-reveal="words"><Words text="What I work with" /></h2>
         <Skills />
       </div>
     </section>
@@ -37,7 +37,7 @@ export function Career() {
   return (
     <section id="career" className="section coal wrap" aria-labelledby="career-title">
       <div>
-        <h2 id="career-title" className="display">Career</h2>
+        <h2 id="career-title" className="display" data-reveal="words"><Words text="Career" /></h2>
         <ol className="timeline">
           {career.map((c) => (
             <li key={c.title + c.org}>
@@ -61,7 +61,7 @@ export function Work() {
     <section id="work" aria-labelledby="work-title">
       <div className="section light wrap work-intro">
         <div>
-          <h2 id="work-title" className="display">Projects I’ve contributed to</h2>
+          <h2 id="work-title" className="display" data-reveal="words"><Words text="Projects I’ve contributed to" /></h2>
           <p className="lede">AI platforms, business software and real-time tracking. Four are open source, so you can read the code.</p>
         </div>
       </div>
@@ -70,7 +70,7 @@ export function Work() {
           <div>
             <header>
               <div>
-                <h3 id={`${p.slug}-title`} className="display">{p.name}</h3>
+                <h3 id={`${p.slug}-title`} className="display" data-reveal="words"><Words text={p.name} /></h3>
                 <p className="kind">{p.kind}</p>
               </div>
               <p>{p.summary}</p>

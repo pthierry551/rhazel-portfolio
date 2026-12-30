@@ -5,6 +5,7 @@
   --grey: #a8a8a8;
   --white: #fff;
   --gutter: max(5vw, 18px, (100vw - 1360px) / 2);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --font: 'Archivo Variable', 'Arial Narrow', Arial, sans-serif;
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -40,6 +41,8 @@ button { cursor: pointer; }
   word-spacing: 0.07em;
   text-transform: uppercase;
 }
+.word { display: inline-block; overflow: clip; overflow-clip-margin: 0.04em; vertical-align: top; }
+.word > span { display: inline-block; }
 h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
 .lede { font-size: clamp(19px, 1.9vw, 25px); line-height: 1.42; max-width: 34em; text-wrap: pretty; }
 
@@ -99,7 +102,7 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
 
 /* About */
 .about { display: grid; gap: clamp(36px, 5vw, 72px); }
-.about h2 span { display: block; }
+.about h2 > span { display: block; }
 .about-text { display: grid; gap: 24px 64px; }
 .services { display: grid; border-top: 1.5px solid; }
 .services li { padding: 24px 0; border-bottom: 1px solid #c9c9c9; display: grid; gap: 6px 48px; }
@@ -317,3 +320,16 @@ h2.display.small { font-size: clamp(40px, 5vw, 68px); }
 .contact-mail { font-size: clamp(20px, 2.3vw, 30px); font-weight: 700; }
 .contact footer { display: flex; justify-content: space-between; align-items: center; padding: 14px var(--gutter); color: var(--grey); font-size: 15px; }
 .contact footer a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Motion */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  @keyframes word-up { from { transform: translateY(110%) rotate(5deg); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(34px); } }
+  [data-reveal='words']:not([data-in]) .word > span { transform: translateY(110%); }
+  [data-reveal='words'][data-in] .word > span { transform-origin: 0 100%; animation: word-up 900ms var(--ease) calc(var(--i) * 80ms) backwards; }
+  [data-reveal='stack']:not([data-in]) > * { opacity: 0; }
+  [data-reveal='stack'][data-in] > * { animation: rise 800ms var(--ease) backwards; }
+  [data-reveal='stack'][data-in] > :nth-child(2) { animation-delay: 90ms; }
+  [data-reveal='stack'][data-in] > :nth-child(3) { animation-delay: 180ms; }
+  [data-reveal='stack'][data-in] > :nth-child(n + 4) { animation-delay: 270ms; }
+}
