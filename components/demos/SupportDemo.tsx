@@ -41,7 +41,7 @@ export function SupportDemo() {
             {log.map((m, i) => m.from === 'customer'
               ? <p key={i} className="me">{m.text}</p>
               : <p key={i} className="bot">{m.reply.text}{m.reply.source && <small>Source: {m.reply.source.title}, {m.reply.source.id}</small>}</p>)}
-            {thinking && <p className="bot">Searching the help centre</p>}
+            {thinking && <p className="bot thinking">Searching the help centre</p>}
           </div>
           <div className="chips">{prompts.map((p) => <button type="button" key={p} onClick={() => ask(p)}>{p}</button>)}</div>
           <form onSubmit={(e) => { e.preventDefault(); ask(text); }}>
