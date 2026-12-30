@@ -368,11 +368,11 @@ a.shot:hover img { scale: 1.025; }
 }
 
 /* Contact */
-.coral { background: var(--coral); color: var(--ink); }
+.coral { background: #fff3ee; color: var(--ink); }
 #contact { padding-block: clamp(56px, 4.5vw, 72px); }
 .contact { display: grid; justify-items: center; gap: 20px; text-align: center; }
 .contact h2.display { font-size: clamp(60px, 8.5vw, 120px); }
-.plane { color: var(--deep-coral); width: clamp(76px, 6.5vw, 92px); height: auto; overflow: visible; }
+.plane { color: #e08a70; width: clamp(76px, 6.5vw, 92px); height: auto; overflow: visible; }
 .plane g { transition: transform 700ms var(--ease); transform-origin: 50% 50%; }
 .contact-text { display: grid; justify-items: center; gap: 22px; }
 .contact-text .lede { max-width: 30em; }
