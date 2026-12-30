@@ -5,11 +5,11 @@ import { SupportDemo } from './SupportDemo';
 import { WorkflowDemo } from './WorkflowDemo';
 
 const demos: Record<string, () => React.ReactNode> = {
-  'workflow-builder': WorkflowDemo,
-  'document-processing': DocumentDemo,
-  'support-assistant': SupportDemo,
-  'business-platform': BusinessDemo,
-  'fleet-tracking': FleetDemo,
+  dify: WorkflowDemo,
+  docupipe: DocumentDemo,
+  'chatwoot-captain': SupportDemo,
+  dolibarr: BusinessDemo,
+  traccar: FleetDemo,
 };
 
 export function Demo({ slug }: { slug: string }) {
