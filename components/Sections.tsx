@@ -9,7 +9,7 @@ export function About() {
   return (
     <section id="about" className="section light wrap" aria-labelledby="about-title">
       <div className="about">
-        <h2 id="about-title" className="display">Complex requirements in. Reliable software out.</h2>
+        <h2 id="about-title" className="display"><span>Complex requirements in.</span> <span>Reliable software out.</span></h2>
         <div className="about-text">
           <p className="lede">I help businesses turn complicated requirements into software they can depend on, and take repetitive work off their teams with AI that fits how they already operate.</p>
           <p>That might be a new product, AI added to a system you already have, or software that needs to run better. I take ownership of the work, communicate clearly, and build for your goals, budget and timeline.</p>

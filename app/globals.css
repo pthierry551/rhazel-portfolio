@@ -97,7 +97,7 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
 
 /* About */
 .about { display: grid; gap: clamp(36px, 5vw, 72px); }
-.about h2 { max-width: 11em; }
+.about h2 span { display: block; }
 .about-text { display: grid; gap: 24px 64px; }
 .services { display: grid; border-top: 1.5px solid; }
 .services li { padding: 24px 0; border-bottom: 1px solid #c9c9c9; display: grid; gap: 6px 48px; }
