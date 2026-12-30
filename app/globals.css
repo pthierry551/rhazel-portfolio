@@ -52,12 +52,14 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
   min-height: 48px;
   padding: 0 22px;
   border: 1.5px solid currentColor;
-  background: none;
   font-weight: 600;
   text-decoration: none;
 }
-.btn.solid { background: var(--white); color: var(--black); border-color: var(--white); }
-.btn:hover { background: var(--grey); color: var(--black); border-color: var(--grey); }
+.btn.solid { background-color: var(--white); color: var(--black); border-color: var(--white); }
+/* Buttons fill from the bottom */
+.btn { --fill: var(--white); --on: var(--black); background-image: linear-gradient(var(--fill), var(--fill)); background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 0; transition: background-size 350ms var(--ease), color 250ms, border-color 250ms; }
+.btn.solid { --fill: var(--black); --on: var(--white); }
+.btn:hover { background-size: 100% 100%; color: var(--on); }
 
 .skip { position: absolute; left: 12px; top: -80px; z-index: 50; background: #fff; color: #000; padding: 12px 18px; }
 .skip:focus { top: 12px; }
@@ -71,7 +73,8 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
 /* Hero */
 .topbar { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; padding: 14px var(--gutter); }
 .topbar a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.topbar a:hover { text-decoration: underline; }
+.topbar a { background: linear-gradient(currentColor, currentColor) no-repeat 100% calc(100% - 9px) / 0 1.5px; transition: background-size 350ms var(--ease); }
+.topbar a:hover { background-position-x: 0; background-size: 100% 1.5px; }
 .topbar .brand { font-weight: 700; margin-right: auto; }
 /* The hero stays pinned while its letters fall, for one extra screen of scrolling */
 .hero { height: 210svh; }
@@ -96,9 +99,10 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
   .sidenav { position: fixed; z-index: 20; right: 14px; top: 50%; transform: translateY(-50%); display: grid; mix-blend-mode: difference; color: #fff; }
   .sidenav a { position: relative; display: grid; place-items: center; width: 32px; height: 30px; }
   .sidenav a::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #fff; }
+  .sidenav a::before { transition: transform 350ms var(--ease), background-color 250ms; }
   .sidenav a[aria-current]::before { background: #fff; transform: scale(1.35); }
-  .sidenav span { position: absolute; right: 34px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; }
-  .sidenav a:hover span, .sidenav a:focus-visible span { opacity: 1; }
+  .sidenav span { position: absolute; right: 34px; font-size: 14px; font-weight: 600; opacity: 0; transform: translateX(8px); transition: opacity 250ms, transform 250ms var(--ease); pointer-events: none; }
+  .sidenav a:hover span, .sidenav a:focus-visible span { opacity: 1; transform: none; }
 }
 
 /* About */
@@ -153,7 +157,8 @@ h2.display.small { font-size: clamp(40px, 5vw, 68px); }
 .project h3 { font-size: clamp(46px, 5.6vw, 78px); }
 .project header { display: grid; gap: 22px; justify-items: start; }
 .project header p { font-size: 19px; line-height: 1.45; max-width: 32em; }
-.project .btn:hover, .case .btn:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+.project .btn, .case .btn { --fill: var(--black); --on: var(--white); }
+.project .btn:hover, .case .btn:hover { border-color: var(--black); }
 .project header .kind { margin-top: 8px; font-weight: 600; }
 .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
 .project-links a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
