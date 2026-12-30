@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Icon } from './Icon';
+import { Rocket } from './Rocket';
 import { Skills } from './Skills';
 import { Words } from './Words';
 import { career, person, roles, services } from '@/lib/content';
@@ -123,5 +124,18 @@ export function Contact() {
         </div>
       </div>
     </section>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="footer">
+      <ul>
+        <li><a href={`mailto:${person.email}`} aria-label="Email"><Icon name="email" /></a></li>
+        <li><a href={person.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a></li>
+      </ul>
+      <Rocket />
+      <p>© {person.name} {new Date().getFullYear()}</p>
+    </footer>
   );
 }

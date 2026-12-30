@@ -1,5 +1,5 @@
 import { FallingText } from '@/components/FallingText';
-import { About, Career, Contact, Services, SkillSection, Work } from '@/components/Sections';
+import { About, Career, Contact, Footer, Services, SkillSection, Work } from '@/components/Sections';
 import { Motion } from '@/components/Motion';
 import { SideNav } from '@/components/SideNav';
 import { person } from '@/lib/content';
@@ -44,6 +44,7 @@ export default function Home() {
         <Work />
         <Contact />
       </main>
+      <Footer />
     </>
   );
 }

@@ -357,6 +357,15 @@ a.shot:hover img { scale: 1.025; }
 .contact .btn { --fill: var(--black); --on: var(--white); min-height: 64px; padding: 0 40px; border-width: 2px; font-size: 21px; }
 .contact-text p a { display: inline-block; padding-block: 8px; font-weight: 600; overflow-wrap: anywhere; }
 
+/* Footer */
+.footer { display: grid; justify-items: center; gap: 24px; padding: 48px var(--gutter) 32px; overflow: clip; }
+.footer ul { display: flex; gap: 6px; }
+.footer li a { display: grid; place-items: center; width: 56px; height: 56px; background: #2a2a2a; font-size: 26px; transition: background-color 250ms, color 250ms, transform 400ms var(--ease); }
+.footer li a:hover { background: var(--white); color: var(--black); transform: translateY(-4px); }
+.footer p { color: var(--grey); font-size: 15px; }
+.rocket { display: grid; justify-items: center; gap: 8px; padding: 6px 12px; font-size: 15px; font-weight: 600; text-decoration: none; }
+.rocket .icon { font-size: 44px; }
+
 /* Motion */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   @keyframes word-up { from { transform: translateY(110%) rotate(5deg); } }
@@ -427,6 +436,8 @@ a.shot:hover img { scale: 1.025; }
   .plane:not([data-in]) g { opacity: 0; }
   .plane[data-in] g { animation: plane-in 1.5s var(--ease) backwards; }
   .contact:has(.btn:hover) .plane g { transform: translate(14px, -14px) rotate(-6deg); }
+  @keyframes hover-rocket { 50% { transform: translateY(-7px); } }
+  .rocket:hover .icon { animation: hover-rocket 700ms ease-in-out infinite; }
   /* Case studies: the steps fill in order, like the process they describe */
   [data-reveal='flow']:not([data-in]) li::before { transform: scaleX(0); }
   [data-reveal='flow']:not([data-in]) li > * { opacity: 0; }
