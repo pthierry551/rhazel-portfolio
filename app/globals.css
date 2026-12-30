@@ -1,0 +1,64 @@
+:root {
+  --black: #101010;
+  --coal: #1b1b1b;
+  --line: #3a3a3a;
+  --grey: #a8a8a8;
+  --white: #fff;
+  --gutter: max(5vw, 18px);
+  --font: 'Archivo Variable', 'Arial Narrow', Arial, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; background: var(--black); }
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font: 400 17px/1.55 var(--font);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+::selection { background: var(--white); color: var(--black); }
+
+.wrap { padding-inline: var(--gutter); }
+.wrap > * { max-width: 1240px; margin-inline: auto; }
+.section { padding-block: clamp(72px, 10vw, 144px); }
+.light { background: var(--white); color: var(--black); }
+
+/* The one display voice: Archivo at its narrowest width */
+.display {
+  font-stretch: 62%;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
+.lede { font-size: clamp(19px, 1.9vw, 25px); line-height: 1.42; max-width: 34em; text-wrap: pretty; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid currentColor;
+  background: none;
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn.solid { background: var(--white); color: var(--black); border-color: var(--white); }
+.btn:hover { background: var(--grey); color: var(--black); border-color: var(--grey); }
+
+.skip { position: absolute; left: 12px; top: -80px; z-index: 50; background: #fff; color: #000; padding: 12px 18px; }
+.skip:focus { top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
