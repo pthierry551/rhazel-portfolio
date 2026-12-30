@@ -24,7 +24,8 @@ npm run dev        # http://localhost:3000
 | Project text, colours, stack, links | `lib/projects.ts` |
 | Colours, type, layout | `app/globals.css` |
 | Headline wording | `app/page.tsx` |
-| Letter physics | `components/PhysicsText.tsx` |
+| Falling headline | `components/FallingText.tsx` |
+| Animation | `components/Motion.tsx`, with the styles under "Motion" in `app/globals.css` |
 | Interactive sketches | `components/demos/`, with their logic in `lib/demo.ts` |
 
 To add a project, add an entry to `lib/projects.ts` and a screenshot to `public/work/`. Its page is created from that entry. Fill in `contribution` to describe your part in it. To add an interactive sketch, register a component under the same slug in `components/demos/index.tsx`.
