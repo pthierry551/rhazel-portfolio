@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { PhysicsText } from './PhysicsText';
 import { Skills } from './Skills';
+import { Words } from './Words';
 import { career, person, services } from '@/lib/content';
 import { projects } from '@/lib/projects';
 
@@ -93,7 +93,7 @@ export function Work() {
 export function Contact() {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
-      <PhysicsText as="h2" id="contact-title" label="Tell me what’s slow." lines={[{ text: 'Tell me' }, { text: 'what’s slow.', dim: true }]} />
+      <h2 id="contact-title" className="display" data-reveal="words"><span><Words text="Tell me" /></span> <span className="dim"><Words text="what’s slow." /></span></h2>
       <div className="contact-foot">
         <p className="lede">Describe the process that takes too long, or the product you want to build. I’ll reply with how I would approach it.</p>
         <address>
