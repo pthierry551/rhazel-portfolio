@@ -131,13 +131,16 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
 .roles li:nth-child(3) .icon { color: var(--teal); }
 
 /* What I do */
-.pale { background: #efefef; color: var(--ink); }
+.pink { background: #fbd3e3; color: var(--ink); }
 .centred { text-align: center; }
 .services { display: grid; gap: 48px 40px; margin-top: clamp(36px, 5vw, 64px); }
 .services li { display: grid; justify-items: center; align-content: start; gap: 12px; }
 .services h3 { font-size: 22px; line-height: 1.2; margin-top: 14px; }
 .services p { max-width: 21em; text-wrap: pretty; }
-.disc { display: grid; place-items: center; width: 168px; height: 168px; border-radius: 50%; background: var(--ink); color: var(--white); font-size: 68px; transition: transform 500ms var(--ease), box-shadow 500ms var(--ease); }
+.services li:nth-child(2) .disc { background: var(--coral); color: var(--ink); }
+.services li:nth-child(3) .disc { background: var(--yellow); color: var(--ink); }
+.services li:nth-child(4) .disc { background: var(--teal); }
+.disc { display: grid; place-items: center; width: 168px; height: 168px; border-radius: 50%; background: var(--blue); color: var(--white); font-size: 68px; transition: transform 500ms var(--ease), box-shadow 500ms var(--ease); }
 @media (min-width: 640px) { .services { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1000px) { .services { grid-template-columns: repeat(4, 1fr); } }
 
@@ -358,25 +361,28 @@ a.shot:hover img { scale: 1.025; }
 }
 
 /* Contact */
+.coral { background: var(--coral); color: var(--ink); }
 #contact { padding-block: clamp(56px, 4.5vw, 72px); }
 .contact { display: grid; justify-items: center; gap: 20px; text-align: center; }
 .contact h2.display { font-size: clamp(60px, 8.5vw, 120px); }
-.plane { width: clamp(76px, 6.5vw, 92px); height: auto; overflow: visible; }
+.plane { color: var(--white); width: clamp(76px, 6.5vw, 92px); height: auto; overflow: visible; }
 .plane g { transition: transform 700ms var(--ease); transform-origin: 50% 50%; }
 .contact-text { display: grid; justify-items: center; gap: 22px; }
 .contact-text .lede { max-width: 30em; }
-.contact .btn { --fill: var(--ink); --on: var(--white); min-height: 64px; padding: 0 40px; border-width: 2px; font-size: 21px; }
+.contact .btn { --fill: var(--yellow); --on: var(--ink); background-color: var(--ink); color: var(--white); border-color: var(--ink); min-height: 64px; padding: 0 40px; border-width: 2px; font-size: 21px; }
+.contact .btn:hover { color: var(--on); }
 .contact-text p a { display: inline-block; padding-block: 8px; font-weight: 600; overflow-wrap: anywhere; }
 
 /* Footer */
 .footer { display: grid; justify-items: center; gap: 24px; padding: 48px var(--gutter) 32px; overflow: clip; }
 .footer ul { display: flex; gap: 6px; }
-.footer li a { display: grid; place-items: center; width: 56px; height: 56px; background: #2a2a2a; font-size: 26px; transition: background-color 250ms, color 250ms, transform 400ms var(--ease); }
-.footer li a:hover { background: var(--white); color: var(--ink); transform: translateY(-4px); }
+.footer li a { display: grid; place-items: center; width: 56px; height: 56px; background: var(--blue); font-size: 26px; transition: background-color 250ms, color 250ms, transform 400ms var(--ease); }
+.footer li:last-child a { background: var(--teal); }
+.footer li a:hover, .footer li:last-child a:hover { background: var(--yellow); color: var(--ink); transform: translateY(-4px); }
 .footer p { color: var(--mist); font-size: 15px; }
 .rocket { display: grid; justify-items: center; gap: 8px; padding: 6px 12px; font-size: 15px; font-weight: 600; text-decoration: none; }
-.rocket .icon { font-size: 44px; }
-.rocket-flyer { position: fixed; z-index: 30; color: #fff; mix-blend-mode: difference; pointer-events: none; }
+.rocket .icon { font-size: 44px; color: var(--yellow); }
+.rocket-flyer { position: fixed; z-index: 30; color: var(--white); filter: drop-shadow(0 3px 8px rgb(23 18 61 / 0.7)); pointer-events: none; }
 
 /* Motion */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -419,7 +425,7 @@ a.shot:hover img { scale: 1.025; }
     [data-reveal='service'][data-in] > * { animation-delay: calc(var(--d, 0ms) + 260ms); }
     [data-reveal='service'][data-in] > .disc { animation-delay: var(--d, 0ms); }
   }
-  .services li:hover .disc { transform: scale(1.06); box-shadow: 0 0 0 10px rgb(0 0 0 / 0.08); }
+  .services li:hover .disc { transform: scale(1.06); box-shadow: 0 0 0 10px rgb(255 255 255 / 0.6); }
   .disc .icon { transition: transform 600ms var(--ease); }
   .services li:hover .disc .icon { transform: rotate(-8deg) scale(1.08); }
   /* Skills: cards settle in one after another and lift under the cursor */

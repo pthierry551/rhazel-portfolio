@@ -27,7 +27,7 @@ export function About() {
 
 export function Services() {
   return (
-    <section className="section pale wrap" aria-labelledby="services-title">
+    <section className="section pink wrap" aria-labelledby="services-title">
       <div className="centred">
         <h2 id="services-title" className="display small" data-reveal="words"><Words text="What I do" /></h2>
         <ul className="services">
@@ -108,7 +108,7 @@ export function Work() {
 
 export function Contact() {
   return (
-    <section id="contact" className="section pale wrap" aria-labelledby="contact-title">
+    <section id="contact" className="section coral wrap" aria-labelledby="contact-title">
       <div className="contact">
         <svg className="plane" viewBox="0 0 64 64" aria-hidden="true" data-reveal="plane">
           <g>
