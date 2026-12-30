@@ -38,9 +38,9 @@ export function Career() {
     <section id="career" className="section coal wrap" aria-labelledby="career-title">
       <div>
         <h2 id="career-title" className="display" data-reveal="words"><Words text="Career" /></h2>
-        <ol className="timeline">
+        <ol className="timeline" data-scroll="draw">
           {career.map((c) => (
-            <li key={c.title + c.org}>
+            <li key={c.title + c.org} data-reveal="career">
               <p className="when">{c.when}</p>
               <article>
                 <h3>{c.title}</h3>
