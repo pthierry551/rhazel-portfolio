@@ -19,12 +19,35 @@ export const services: { icon: IconName; title: string; body: string }[] = [
   { icon: 'server', title: 'Backends and integrations', body: 'APIs and services in Python and PHP, connected to the systems you already run, on Docker, AWS or Azure.' },
 ];
 
+/** Shown as logo cards. Each logo is public/skills/<logo>.svg. */
+export const technologies = [
+  { name: 'Python', logo: 'python' },
+  { name: 'JavaScript', logo: 'javascript' },
+  { name: 'PHP', logo: 'php' },
+  { name: 'Java', logo: 'java' },
+  { name: 'React', logo: 'react' },
+  { name: 'Next.js', logo: 'nextjs' },
+  { name: 'FastAPI', logo: 'fastapi' },
+  { name: 'Android', logo: 'android' },
+  { name: 'PyTorch', logo: 'pytorch' },
+  { name: 'TensorFlow', logo: 'tensorflow' },
+  { name: 'scikit-learn', logo: 'scikit-learn' },
+  { name: 'Hugging Face', logo: 'hugging-face' },
+  { name: 'OpenCV', logo: 'opencv' },
+  { name: 'Azure', logo: 'azure' },
+  { name: 'AWS', logo: 'aws' },
+  { name: 'Docker', logo: 'docker' },
+  { name: 'GitHub Actions', logo: 'github-actions' },
+  { name: 'Power BI', logo: 'power-bi' },
+];
+
+/** Skills without a logo, listed under the cards. */
 export const skillGroups = [
-  { id: 'ai', label: 'AI and machine learning', items: ['RAG', 'AI agents', 'Prompt engineering', 'LoRA fine-tuning', 'Embeddings', 'Vector databases', 'PyTorch', 'TensorFlow', 'scikit-learn', 'Hugging Face', 'NLP', 'Computer vision', 'OCR', 'YOLO', 'OpenCV', 'Recommenders'] },
-  { id: 'software', label: 'Software', items: ['Python', 'JavaScript', 'PHP', 'Java', 'FastAPI', 'React', 'Next.js', 'REST APIs', 'Microservices', 'Android', 'Website design', 'Software testing'] },
-  { id: 'cloud', label: 'Cloud and DevOps', items: ['Azure OpenAI', 'Azure AI Search', 'AWS S3', 'EC2', 'Lambda', 'SageMaker', 'Vertex AI', 'Docker', 'CI/CD', 'GitHub Actions', 'Monitoring'] },
-  { id: 'data', label: 'Data', items: ['SQL', 'ETL', 'Synapse', 'Data Factory', 'BigQuery', 'Power BI', 'Predictive analytics'] },
-] as const;
+  { label: 'AI and machine learning', items: ['RAG', 'AI agents', 'Prompt engineering', 'LoRA fine-tuning', 'Embeddings', 'Vector databases', 'NLP', 'Computer vision', 'OCR', 'YOLO', 'Recommendation systems'] },
+  { label: 'Software', items: ['REST APIs', 'Microservices', 'Software architecture', 'Mobile development', 'Website design', 'Software testing'] },
+  { label: 'Cloud and DevOps', items: ['Azure OpenAI', 'Azure AI Search', 'S3', 'EC2', 'Lambda', 'SageMaker', 'Vertex AI', 'CI/CD', 'Monitoring'] },
+  { label: 'Data', items: ['SQL', 'ETL', 'Synapse', 'Data Factory', 'BigQuery', 'Predictive analytics'] },
+];
 
 export const career = [
   {

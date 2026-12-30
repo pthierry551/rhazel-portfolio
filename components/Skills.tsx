@@ -1,22 +1,34 @@
-'use client';
+import { career, skillGroups, technologies } from '@/lib/content';
 
-import { useState } from 'react';
-import { skillGroups } from '@/lib/content';
+const employers = career.filter((c) => !c.when.startsWith('Client'));
 
 export function Skills() {
-  const [group, setGroup] = useState<string>('ai');
   return (
     <>
-      <div className="skill-filter" role="group" aria-label="Highlight a skill group">
-        {skillGroups.map((g) => (
-          <button type="button" key={g.id} aria-pressed={group === g.id} onClick={() => setGroup(g.id)}>{g.label}</button>
-        ))}
+      <div className="skills">
+        <div>
+          <h3>Technologies I’ve worked with</h3>
+          <ul className="skill-cards" data-reveal="skills">
+            {technologies.map((t, i) => (
+              <li key={t.logo} style={{ '--i': i } as React.CSSProperties}>
+                {/* Small static SVGs gain nothing from the image optimiser. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/skills/${t.logo}.svg`} alt="" width={56} height={56} loading="lazy" />
+                {t.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3>Where I’ve worked</h3>
+          <ul className="employers" data-reveal="stack">
+            {employers.map((e) => <li key={e.org}><a href="#career"><strong className="display">{e.org}</strong>{e.when}</a></li>)}
+          </ul>
+        </div>
       </div>
-      <ul className="skill-wall display" data-reveal="skills">
-        {skillGroups.flatMap((g) => g.items.map((s, i) => (
-          <li key={s} className={g.id === group ? 'lit' : ''} style={{ '--i': i } as React.CSSProperties}>{s}</li>
-        )))}
-      </ul>
+      <dl className="skill-more" data-reveal="stack">
+        {skillGroups.map((g) => <div key={g.label}><dt>{g.label}</dt><dd>{g.items.join(', ')}</dd></div>)}
+      </dl>
     </>
   );
 }

@@ -132,13 +132,26 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
 
 /* Skills */
 h2.display.small { font-size: clamp(40px, 5vw, 68px); }
-.skill-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 36px; }
-.skill-filter button { min-height: 46px; padding: 0 18px; border: 1.5px solid var(--grey); background: none; font-weight: 600; transition: background-color 250ms, color 250ms, border-color 250ms; }
-.skill-filter button:hover { border-color: var(--white); }
-.skill-filter button[aria-pressed='true'] { background: var(--white); border-color: var(--white); color: var(--black); }
-.skill-wall { display: flex; flex-wrap: wrap; gap: 0.1em 0.36em; font-size: clamp(34px, 5.6vw, 82px); }
-.skill-wall li { color: #5c5c5c; transition: color 300ms calc(var(--i) * 26ms), transform 500ms var(--ease) calc(var(--i) * 26ms); }
-.skill-wall li.lit { color: var(--white); }
+#skills h2 { text-align: center; }
+.skills { display: grid; gap: 56px 72px; margin-top: clamp(32px, 4vw, 56px); }
+.skills h3 { font-size: 23px; line-height: 1.2; margin-bottom: 24px; }
+.skill-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.skill-cards li { display: grid; justify-items: center; align-content: center; gap: 14px; padding: 24px 6px 18px; background: #f3f3f3; font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; transition: background-color 300ms, transform 450ms var(--ease), box-shadow 450ms var(--ease); }
+.skill-cards img { width: 56px; height: 56px; object-fit: contain; }
+.employers { display: grid; gap: 12px; }
+.employers a { display: block; padding: 26px 24px; background: #f3f3f3; text-decoration: none; transition: background-color 300ms, color 300ms; }
+.employers a:hover { background: var(--black); color: var(--white); }
+.employers strong { display: block; font-size: clamp(40px, 4vw, 56px); margin-bottom: 10px; }
+.skill-more { display: grid; gap: 28px 48px; margin-top: 56px; padding-top: 32px; border-top: 1.5px solid; }
+.skill-more dt { font-weight: 700; margin-bottom: 6px; }
+@media (min-width: 640px) { .skill-cards { grid-template-columns: repeat(6, 1fr); } .skill-more { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .skills { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); } .skill-more { grid-template-columns: repeat(4, 1fr); } }
+/* Logos rest in grey and take their own colour under the cursor. Touch screens show colour throughout. */
+@media (hover: hover) {
+  .skill-cards img { filter: grayscale(1); transition: filter 300ms, transform 450ms var(--ease); }
+  .skill-cards li:hover { background: var(--white); box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.35); }
+  .skill-cards li:hover img { filter: none; }
+}
 
 /* Career: one line down the middle, entries either side */
 .coal { background: var(--coal); }
@@ -391,10 +404,11 @@ a.shot:hover img { scale: 1.025; }
   .services li:hover .disc { transform: scale(1.06); box-shadow: 0 0 0 10px rgb(0 0 0 / 0.08); }
   .disc .icon { transition: transform 600ms var(--ease); }
   .services li:hover .disc .icon { transform: rotate(-8deg) scale(1.08); }
-  /* Skills: the wall settles in, and choosing a group lights it one word at a time */
+  /* Skills: cards settle in one after another and lift under the cursor */
   [data-reveal='skills']:not([data-in]) li { opacity: 0; }
-  [data-reveal='skills'][data-in] li { animation: rise 700ms var(--ease) calc(var(--i) * 32ms) backwards; }
-  .skill-wall li.lit:hover { transform: translateY(-0.08em); transition-delay: 0ms; }
+  [data-reveal='skills'][data-in] li { animation: rise 700ms var(--ease) calc(var(--i) * 38ms) backwards; }
+  .skill-cards li:hover { transform: translateY(-6px); }
+  .skill-cards li:hover img { transform: scale(1.12); }
   /* Career: the line follows your reading, and each entry arrives from its own side */
   @keyframes from-side { from { opacity: 0; transform: translateX(var(--from, 40px)); } }
   @keyframes pop { from { transform: scale(0); } 60% { transform: scale(1.5); } }

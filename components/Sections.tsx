@@ -39,9 +39,9 @@ export function Services() {
 
 export function SkillSection() {
   return (
-    <section id="skills" className="section wrap" aria-labelledby="skills-title">
+    <section id="skills" className="section light wrap" aria-labelledby="skills-title">
       <div>
-        <h2 id="skills-title" className="display small" data-reveal="words"><Words text="What I work with" /></h2>
+        <h2 id="skills-title" className="display small" data-reveal="words"><Words text="Experience" /></h2>
         <Skills />
       </div>
     </section>
