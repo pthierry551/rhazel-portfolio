@@ -294,7 +294,8 @@ a.shot:hover img { scale: 1.025; }
 .case-grid { display: grid; gap: 36px 56px; }
 .case-grid h2 { font-size: 25px; line-height: 1.2; margin-bottom: 10px; }
 .flow { display: grid; gap: 28px 20px; margin: 36px 0 72px; }
-.flow li { border-top: 8px solid; padding-top: 16px; }
+.flow li { position: relative; padding-top: 24px; }
+.flow li::before { content: ''; position: absolute; inset: 0 0 auto; height: 8px; background: var(--c); transform-origin: 0 0; }
 .flow h3, .case-lists h3 { font-size: 21px; line-height: 1.2; margin-bottom: 8px; }
 .flow p, .case-lists p, .case-lists li { color: #d2d2d2; }
 .case-lists { display: grid; gap: 48px 72px; }
@@ -304,8 +305,8 @@ a.shot:hover img { scale: 1.025; }
 .ref a { display: inline-flex; align-items: center; min-height: 44px; }
 .next { display: block; padding-block: clamp(36px, 5vw, 72px); text-decoration: none; }
 .next span, .next strong { display: block; }
-.next strong { font-size: clamp(46px, 8vw, 116px); margin-top: 8px; }
-.next:hover strong { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.1em; }
+.next strong { font-size: clamp(46px, 8vw, 116px); margin-top: 8px; transition: transform 500ms var(--ease); }
+.next:hover strong { transform: translateX(0.25em); }
 @media (min-width: 800px) {
   .case-grid { grid-template-columns: repeat(3, 1fr); }
   .flow { grid-template-columns: repeat(5, 1fr); }
@@ -375,4 +376,9 @@ a.shot:hover img { scale: 1.025; }
   /* Contact */
   .contact-foot:not([data-in])::before { transform: scaleX(0); }
   .contact-foot[data-in]::before { animation: draw-x 1.2s var(--ease) backwards; }
+  /* Case studies: the steps fill in order, like the process they describe */
+  [data-reveal='flow']:not([data-in]) li::before { transform: scaleX(0); }
+  [data-reveal='flow']:not([data-in]) li > * { opacity: 0; }
+  [data-reveal='flow'][data-in] li::before { animation: draw-x 500ms ease-in-out calc(var(--i) * 260ms) backwards; }
+  [data-reveal='flow'][data-in] li > * { animation: rise 600ms var(--ease) calc(var(--i) * 260ms + 180ms) backwards; }
 }

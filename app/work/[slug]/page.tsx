@@ -3,6 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Demo } from '@/components/demos';
+import { Motion } from '@/components/Motion';
+import { Words } from '@/components/Words';
 import { person } from '@/lib/content';
 import { projects } from '@/lib/projects';
 
@@ -26,6 +28,7 @@ export default async function CaseStudy({ params }: Props) {
 
   return (
     <main className="case">
+      <Motion />
       <div style={{ background: p.color, color: p.ink }}>
         <header className="topbar">
           <Link className="brand" href="/">{person.name}</Link>
@@ -34,19 +37,19 @@ export default async function CaseStudy({ params }: Props) {
         </header>
         <div className="wrap case-head">
           <div>
-            <h1 className="display">{p.name}</h1>
-            <p className="lede">{p.summary}</p>
-            <div className="project-links">
+            <h1 className="display" data-reveal="words"><Words text={p.name} /></h1>
+            <p className="lede" data-reveal="self">{p.summary}</p>
+            <div className="project-links" data-reveal="stack">
               {p.links.map((l) => <a key={l.href} className="btn" href={l.href} target="_blank" rel="noreferrer">{l.label}</a>)}
             </div>
           </div>
         </div>
         <div className="wrap case-demo">
-          <Image className="case-shot" src={p.image.src} width={p.image.width} height={p.image.height} alt={p.image.alt} sizes="(min-width: 1240px) 1240px, 92vw" preload />
+          <div className="shot" data-reveal="shot" data-scroll="pass"><Image src={p.image.src} width={p.image.width} height={p.image.height} alt={p.image.alt} sizes="(min-width: 1240px) 1240px, 92vw" preload /></div>
         </div>
       </div>
       <section className="section light wrap">
-        <div className="case-grid">
+        <div className="case-grid" data-reveal="stack">
           <div><h2>The problem</h2><p>{p.problem}</p></div>
           <div><h2>Who it’s for</h2><p>{p.users}</p></div>
           <div><h2>What changes</h2><p>{p.value}</p></div>
@@ -54,11 +57,11 @@ export default async function CaseStudy({ params }: Props) {
       </section>
       <section className="section wrap">
         <div>
-          <h2 className="display small">How it works</h2>
-          <ol className="flow">{p.flow.map((f) => <li key={f.step} style={{ borderColor: p.color }}><h3>{f.step}</h3><p>{f.detail}</p></li>)}</ol>
+          <h2 className="display small" data-reveal="words"><Words text="How it works" /></h2>
+          <ol className="flow" data-reveal="flow">{p.flow.map((f, i) => <li key={f.step} style={{ '--c': p.color, '--i': i } as React.CSSProperties}><h3>{f.step}</h3><p>{f.detail}</p></li>)}</ol>
           <div className="case-lists">
-            <div><h3>What it does</h3><ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul></div>
-            <div>
+            <div data-reveal="self"><h3>What it does</h3><ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul></div>
+            <div data-reveal="self">
               <h3>Built with</h3>
               <ul className="tags">{p.tech.map((t) => <li key={t}>{t}</li>)}</ul>
               <h3>My role</h3>
@@ -70,11 +73,11 @@ export default async function CaseStudy({ params }: Props) {
       <section className="section wrap sketch" style={{ background: p.color, color: p.ink }}>
         <div>
           <header>
-            <h2 className="display small">Try the idea</h2>
+            <h2 className="display small" data-reveal="words"><Words text="Try the idea" /></h2>
             <p>A small interactive sketch I made for this site to show the core idea. It runs on sample data and isn’t {p.name} itself.</p>
             <p>{p.hint}</p>
           </header>
-          <Demo slug={p.slug} />
+          <div data-reveal="self"><Demo slug={p.slug} /></div>
         </div>
       </section>
       <Link className="next wrap" href={`/work/${next.slug}`} style={{ background: next.color, color: next.ink }}>
