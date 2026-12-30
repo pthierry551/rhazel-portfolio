@@ -1,5 +1,8 @@
+import Link from 'next/link';
+import { Demo } from './demos';
 import { Skills } from './Skills';
 import { career, services } from '@/lib/content';
+import { projects } from '@/lib/projects';
 
 export function About() {
   return (
@@ -48,6 +51,35 @@ export function Career() {
           ))}
         </ol>
       </div>
+    </section>
+  );
+}
+
+export function Work() {
+  return (
+    <section id="work" aria-labelledby="work-title">
+      <div className="section light wrap work-intro">
+        <div>
+          <h2 id="work-title" className="display">Work you can try</h2>
+          <p className="lede">Each project comes with a small prototype that runs right here on sample data. They are my own take on proven kinds of product, and each one credits the product it’s modelled on.</p>
+        </div>
+      </div>
+      {projects.map((p) => (
+        <article key={p.slug} className="project wrap" style={{ background: p.color, color: p.ink }} aria-labelledby={`${p.slug}-title`}>
+          <div>
+            <header>
+              <h3 id={`${p.slug}-title`} className="display">{p.title}</h3>
+              <p>{p.summary}</p>
+              <ul className="tags">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+              <Link className="btn" href={`/work/${p.slug}`}>Read the case study<span className="sr">: {p.title}</span></Link>
+            </header>
+            <figure>
+              <Demo slug={p.slug} />
+              <figcaption>{p.hint}</figcaption>
+            </figure>
+          </div>
+        </article>
+      ))}
     </section>
   );
 }
