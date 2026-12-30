@@ -20,20 +20,24 @@ export const services: { icon: IconName; title: string; body: string }[] = [
 ];
 
 /**
- * Only skills from the final profile list, the QTX and Accenture roles, or the
- * projects in lib/projects.ts. Each logo is public/skills/<logo>.svg.
+ * Skills from the profile, the QTX and Accenture roles, or the projects in
+ * lib/projects.ts, with AI tools first. Each logo is public/skills/<logo>.svg.
  */
 export const technologies = [
   { name: 'Python', logo: 'python' },
-  { name: 'PHP', logo: 'php' },
-  { name: 'Docker', logo: 'docker' },
-  { name: 'AWS', logo: 'aws' },
-  { name: 'Azure', logo: 'azure' },
   { name: 'OpenAI', logo: 'openai' },
+  { name: 'PyTorch', logo: 'pytorch' },
+  { name: 'TensorFlow', logo: 'tensorflow' },
+  { name: 'Hugging Face', logo: 'hugging-face' },
+  { name: 'scikit-learn', logo: 'scikit-learn' },
+  { name: 'Azure', logo: 'azure' },
+  { name: 'AWS', logo: 'aws' },
+  { name: 'Docker', logo: 'docker' },
   { name: 'FastAPI', logo: 'fastapi' },
+  { name: 'Power BI', logo: 'power-bi' },
+  { name: 'PHP', logo: 'php' },
   { name: 'React', logo: 'react' },
   { name: 'Next.js', logo: 'nextjs' },
-  { name: 'Power BI', logo: 'power-bi' },
   { name: 'TypeScript', logo: 'typescript' },
   { name: 'PostgreSQL', logo: 'postgresql' },
   { name: 'MySQL', logo: 'mysql' },
@@ -42,7 +46,7 @@ export const technologies = [
 
 /** Skills from the same sources that have no logo, listed under the cards. */
 export const skillGroups = [
-  { label: 'AI and automation', items: ['AI development', 'AI integration', 'AI chatbots', 'AI agents', 'AI automation', 'RAG', 'LLM fine-tuning', 'Machine learning', 'Fraud detection', 'Document intelligence'] },
+  { label: 'AI and automation', items: ['AI development', 'AI integration', 'AI chatbots', 'AI agents', 'AI automation', 'RAG', 'LLM fine-tuning', 'Prompt engineering', 'Agent orchestration', 'Embeddings', 'Vector databases', 'Machine learning', 'NLP', 'Computer vision', 'Fraud detection', 'Document intelligence'] },
   { label: 'Software', items: ['Software development', 'Software architecture', 'Web development', 'Website design', 'Mobile app development', 'Backend development', 'Software testing'] },
   { label: 'APIs', items: ['API development', 'API integration', 'REST APIs', 'Webhooks', 'WebSockets', 'MCP servers'] },
   { label: 'Data and cloud', items: ['Data analysis', 'Predictive analytics', 'Azure AI Search', 'Microsoft Fabric', 'Azure Synapse', 'Azure Data Factory'] },
