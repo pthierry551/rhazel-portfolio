@@ -1,5 +1,5 @@
 import { PhysicsText } from '@/components/PhysicsText';
-import { About, SkillSection } from '@/components/Sections';
+import { About, Career, SkillSection } from '@/components/Sections';
 import { SideNav } from '@/components/SideNav';
 import { person } from '@/lib/content';
 
@@ -35,6 +35,7 @@ export default function Home() {
         </section>
         <About />
         <SkillSection />
+        <Career />
       </main>
     </>
   );

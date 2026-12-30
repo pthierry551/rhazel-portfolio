@@ -1,5 +1,5 @@
 import { Skills } from './Skills';
-import { services } from '@/lib/content';
+import { career, services } from '@/lib/content';
 
 export function About() {
   return (
@@ -24,6 +24,29 @@ export function SkillSection() {
       <div>
         <h2 id="skills-title" className="display small">What I work with</h2>
         <Skills />
+      </div>
+    </section>
+  );
+}
+
+export function Career() {
+  return (
+    <section id="career" className="section coal wrap" aria-labelledby="career-title">
+      <div>
+        <h2 id="career-title" className="display">Career</h2>
+        <ol className="timeline">
+          {career.map((c) => (
+            <li key={c.title + c.org}>
+              <p className="when">{c.when}</p>
+              <article>
+                <h3>{c.title}</h3>
+                <p className="org">{c.org}</p>
+                <p>{c.body}</p>
+                <ul className="tags">{c.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+              </article>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
