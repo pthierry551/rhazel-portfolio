@@ -93,3 +93,19 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
   .sidenav span { position: absolute; right: 34px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; }
   .sidenav a:hover span, .sidenav a:focus-visible span { opacity: 1; }
 }
+
+/* Prototype windows */
+.demo { container-type: inline-size; background: #fff; color: #101010; font-size: 15px; line-height: 1.4; box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.55); }
+.demo.dark { background: #101010; color: #fff; }
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 60px; padding: 8px 18px; border-bottom: 1px solid #d9d9d9; }
+.dark .demo-bar { border-color: var(--line); }
+.demo .run { min-height: 44px; padding: 0 18px; border: 0; background: #101010; color: #fff; font-weight: 600; }
+.demo.dark .run { background: #fff; color: #101010; }
+.demo .run:disabled { opacity: 0.55; cursor: default; }
+.demo .run:not(:disabled):hover { opacity: 0.82; }
+.tabs { display: flex; flex-wrap: wrap; }
+.tabs button { min-height: 44px; padding: 0 14px; border: 0; border-bottom: 3px solid transparent; background: none; font-weight: 600; opacity: 0.72; }
+.tabs button[aria-pressed='true'] { border-color: currentColor; opacity: 1; }
+.demo dt { font-size: 14px; opacity: 0.75; }
+.demo dd { font-weight: 700; }
+
