@@ -107,16 +107,21 @@ export function Work() {
 
 export function Contact() {
   return (
-    <section id="contact" className="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title" className="display" data-reveal="words"><span><Words text="Tell me" /></span> <span className="dim"><Words text="what’s slow." /></span></h2>
-      <div className="contact-foot" data-reveal="stack">
-        <p className="lede">Describe the process that takes too long, or the product you want to build. I’ll reply with how I would approach it.</p>
-        <address>
-          <a className="contact-mail" href={`mailto:${person.email}`}>{person.email}</a>
-          <a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-        </address>
+    <section id="contact" className="section pale wrap" aria-labelledby="contact-title">
+      <div className="contact">
+        <svg className="plane" viewBox="0 0 64 64" aria-hidden="true" data-reveal="plane">
+          <g>
+            <path d="M59 5 5 32l15 7z M59 5 20 39l5 18 9-12 16 7z" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" />
+            <path d="M59 5 20 39l5 18 5-15z" fill="currentColor" />
+          </g>
+        </svg>
+        <h2 id="contact-title" className="display" data-reveal="words"><Words text="Get in touch" /></h2>
+        <div className="contact-text" data-reveal="stack">
+          <p className="lede">Tell me about the process that takes too long, or the product you want to build. I’ll reply with how I would approach it.</p>
+          <a className="btn" href={`mailto:${person.email}`}>Say hello</a>
+          <p>Or write to <a href={`mailto:${person.email}`}>{person.email}</a></p>
+        </div>
       </div>
-      <footer><span>{person.name}</span><a href="#top">Back to top</a></footer>
     </section>
   );
 }

@@ -348,17 +348,14 @@ a.shot:hover img { scale: 1.025; }
 }
 
 /* Contact */
-.contact h2.display { font-size: min(17vw, 270px); line-height: 0.84; padding: clamp(72px, 10vw, 130px) var(--gutter) clamp(56px, 8vw, 110px); }
-.contact h2 > span { display: block; }
-.contact h2 .dim { color: var(--grey); }
-.contact-foot::before { content: ''; position: absolute; inset: 0 0 auto; height: 1.5px; background: currentColor; transform-origin: 0 0; }
-.contact-foot { position: relative; padding: 32px var(--gutter) 64px; display: flex; flex-wrap: wrap; gap: 28px 64px; justify-content: space-between; }
-.contact-foot .lede { flex: 1 1 340px; }
-.contact address { font-style: normal; display: grid; justify-items: start; }
-.contact address a { min-height: 44px; display: inline-flex; align-items: center; }
-.contact-mail { font-size: clamp(20px, 2.3vw, 30px); font-weight: 700; }
-.contact footer { display: flex; justify-content: space-between; align-items: center; padding: 14px var(--gutter); color: var(--grey); font-size: 15px; }
-.contact footer a { min-height: 44px; display: inline-flex; align-items: center; }
+.contact { display: grid; justify-items: center; gap: 28px; text-align: center; }
+.contact h2.display { font-size: clamp(60px, 11vw, 168px); }
+.plane { width: clamp(84px, 9vw, 120px); height: auto; overflow: visible; }
+.plane g { transition: transform 700ms var(--ease); transform-origin: 50% 50%; }
+.contact-text { display: grid; justify-items: center; gap: 28px; }
+.contact-text .lede { max-width: 30em; }
+.contact .btn { --fill: var(--black); --on: var(--white); min-height: 64px; padding: 0 40px; border-width: 2px; font-size: 21px; }
+.contact-text p a { display: inline-block; padding-block: 8px; font-weight: 600; overflow-wrap: anywhere; }
 
 /* Motion */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -426,8 +423,10 @@ a.shot:hover img { scale: 1.025; }
   [data-reveal='self']:not([data-in]) { opacity: 0; }
   [data-reveal='self'][data-in] { animation: rise 800ms var(--ease) 150ms backwards; }
   /* Contact */
-  .contact-foot:not([data-in])::before { transform: scaleX(0); }
-  .contact-foot[data-in]::before { animation: draw-x 1.2s var(--ease) backwards; }
+  @keyframes plane-in { from { opacity: 0; transform: translate(-46vw, 30vh) rotate(24deg) scale(0.5); } 65% { opacity: 1; transform: translate(16px, -14px) rotate(-9deg); } }
+  .plane:not([data-in]) g { opacity: 0; }
+  .plane[data-in] g { animation: plane-in 1.5s var(--ease) backwards; }
+  .contact:has(.btn:hover) .plane g { transform: translate(14px, -14px) rotate(-6deg); }
   /* Case studies: the steps fill in order, like the process they describe */
   [data-reveal='flow']:not([data-in]) li::before { transform: scaleX(0); }
   [data-reveal='flow']:not([data-in]) li > * { opacity: 0; }
