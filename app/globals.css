@@ -61,6 +61,7 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .hero { height: auto !important; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
@@ -69,21 +70,22 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
 .topbar a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .topbar a:hover { text-decoration: underline; }
 .topbar .brand { font-weight: 700; margin-right: auto; }
-.hero { min-height: 100svh; display: flex; flex-direction: column; }
-.hero .physics { flex: 1; padding: clamp(12px, 3vh, 40px) var(--gutter) 90px; }
+/* The hero stays pinned while its letters fall, for one extra screen of scrolling */
+.hero { height: 210svh; }
+.hero-screen { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; }
+.hero .falling { flex: 1; padding: clamp(12px, 3vh, 40px) var(--gutter) 90px; }
 .hero h1 { font-size: min(12.2vw, 17.5svh); }
 .hero-foot { border-top: 1.5px solid var(--white); padding: 24px var(--gutter) 32px; display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; justify-content: space-between; }
 .hero-foot p { max-width: 36em; font-size: 19px; line-height: 1.45; }
 .hero-foot div { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.physics { position: relative; overflow: hidden; }
-.physics .display { line-height: 0.84; cursor: default; user-select: none; }
-.physics-line { display: block; }
-.physics-line.dim { color: var(--grey); }
-.physics-word { display: inline-block; white-space: nowrap; margin-right: 0.17em; }
-.physics-word:last-child { margin-right: 0; }
-.physics [data-letter] { display: inline-block; }
-.physics-reset { position: absolute; right: var(--gutter); top: 12px; min-height: 44px; padding: 0 18px; border: 0; background: var(--white); color: var(--black); font-weight: 600; }
+.falling { position: relative; overflow: hidden; }
+.falling .display { line-height: 0.84; cursor: default; user-select: none; }
+.falling-line { display: block; }
+.falling-line.dim { color: var(--grey); }
+.falling-word { display: inline-block; white-space: nowrap; margin-right: 0.17em; }
+.falling-word:last-child { margin-right: 0; }
+.falling [data-letter] { display: inline-block; will-change: transform; }
 
 .sidenav { display: none; }
 @media (min-width: 1100px) {
