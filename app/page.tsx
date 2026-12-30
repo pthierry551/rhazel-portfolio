@@ -28,7 +28,7 @@ export default function Home() {
           <div className="hero-foot">
             <p>AI and full stack developer. I build AI agents, automation and the applications around them, with experience at QTX Group and Accenture.</p>
             <div>
-              <a className="btn solid" href="#work">Try the work</a>
+              <a className="btn solid" href="#work">See the work</a>
               <a className="btn" href={`mailto:${person.email}`}>Email me</a>
             </div>
           </div>
