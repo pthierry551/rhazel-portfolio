@@ -71,7 +71,7 @@ h2.display { font-size: clamp(52px, 8.5vw, 120px); text-wrap: balance; }
 .topbar .brand { font-weight: 700; margin-right: auto; }
 .hero { min-height: 100svh; display: flex; flex-direction: column; }
 .hero .physics { flex: 1; padding: clamp(12px, 3vh, 40px) var(--gutter) 90px; }
-.hero h1 { font-size: min(14vw, 17.5svh); }
+.hero h1 { font-size: min(12.2vw, 17.5svh); }
 .hero-foot { border-top: 1.5px solid var(--white); padding: 24px var(--gutter) 32px; display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; justify-content: space-between; }
 .hero-foot p { max-width: 36em; font-size: 19px; line-height: 1.45; }
 .hero-foot div { display: flex; flex-wrap: wrap; gap: 12px; }
