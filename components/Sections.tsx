@@ -1,3 +1,4 @@
+import { Skills } from './Skills';
 import { services } from '@/lib/content';
 
 export function About() {
@@ -12,6 +13,17 @@ export function About() {
         <ul className="services">
           {services.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.body}</p></li>)}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+export function SkillSection() {
+  return (
+    <section id="skills" className="section wrap" aria-labelledby="skills-title">
+      <div>
+        <h2 id="skills-title" className="display small">What I work with</h2>
+        <Skills />
       </div>
     </section>
   );
