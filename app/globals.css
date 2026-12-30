@@ -366,6 +366,7 @@ a.shot:hover img { scale: 1.025; }
 .footer p { color: var(--grey); font-size: 15px; }
 .rocket { display: grid; justify-items: center; gap: 8px; padding: 6px 12px; font-size: 15px; font-weight: 600; text-decoration: none; }
 .rocket .icon { font-size: 44px; }
+.rocket-flyer { position: fixed; z-index: 30; color: #fff; mix-blend-mode: difference; pointer-events: none; }
 
 /* Motion */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
